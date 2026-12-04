@@ -51,71 +51,72 @@ class ImageFlowApplication(Adw.Application):
         self.create_action('preferences',
                            self.preferences_action,
                            ['<primary>p'])
-        self.signal_handlers_connected = False
+        self.generating = False
 
     def do_activate(self):
-        self.settings = Gio.Settings.new('tech.digiroad.ImageFlow')
+        # init once: re-activation only focuses the window
+        # without resetting active generation
+        if self.props.active_window is None:
+            self.settings = Gio.Settings.new('tech.digiroad.ImageFlow')
 
-        self.options = {}
-        self.options_exceptions = (
-            'theme',
-            'theme-user',
-            'detect-size',
-            'loop',
-            'accurate-rnd',
-            'stats-mode',
-            'bayer-scale',
-            'webp-lossless',
-            'webp-quality',
-            'webp-preset',
-            'avif-quality',
-            'avif-speed',
-        )
-        self.options_load()
+            self.options = {}
+            self.options_exceptions = (
+                'theme',
+                'theme-user',
+                'detect-size',
+                'loop',
+                'accurate-rnd',
+                'stats-mode',
+                'bayer-scale',
+                'webp-lossless',
+                'webp-quality',
+                'webp-preset',
+                'avif-quality',
+                'avif-speed',
+            )
+            self.options_load()
 
-        self.w = self.props.active_window
-        if not self.w:
             self.w = WindowIF(application=self)
-        self.w.present()
 
-        user_theme = self.settings.get_boolean('theme-user')
-        if not user_theme:
-            theme = self.get_system_color_scheme()
-            self.settings.set_int('theme', theme)
-            self.update_theme(theme)
-        else:
-            self.update_theme(self.settings.get_int('theme'))
+            user_theme = self.settings.get_boolean('theme-user')
+            if not user_theme:
+                theme = self.get_system_color_scheme()
+                self.settings.set_int('theme', theme)
+                self.update_theme(theme)
+            else:
+                self.update_theme(self.settings.get_int('theme'))
 
-        loop_state = self.settings.get_boolean('loop')
-        self.w.loop.set_active(loop_state)
-        self.w.video.set_loop(loop_state)
+            loop_state = self.settings.get_boolean('loop')
+            self.w.loop.set_active(loop_state)
+            self.w.video.set_loop(loop_state)
 
-        self.options_set()
+            self.options_set()
 
-        self.source, self.result, self.current = '', '', ''
+            self.source, self.result, self.current = '', '', ''
 
-        self.name, self.file_format = '', ''
+            self.name, self.file_format = '', ''
 
-        self.dir = GLib.get_user_cache_dir()
-        self.palette = os.path.join(self.dir, 'palette.png')
-        self.sources_size = None
+            self.dir = GLib.get_user_cache_dir()
+            self.palette = os.path.join(self.dir, 'palette.png')
+            self.sources_size = None
 
-        self.stream = None
-        self.stream_timestamp_handler = None
-        self.enable_trim = False
-        self.segment_point = 0  # 1:start, 2:end
-        self.segment_format = 'h'
-        self.segment_format_options = data.time_format_options['h']
-        self.segment_value_start = 0
-        self.segment_value_end = 0
+            self.stream = None
+            self.stream_timestamp_handler = None
+            self.enable_trim = False
+            self.segment_point = 0  # 1:start, 2:end
+            self.segment_format = 'h'
+            self.segment_format_options = data.time_format_options['h']
+            self.segment_value_start = 0
+            self.segment_value_end = 0
 
-        self.freeze = False
+            self.freeze = False
+            self.generating = False
 
-        if not self.signal_handlers_connected:
-            self.signal_handlers_connected = True
             self.connect_signals()
-        # format check
-        self.format_switch(self.w.format, None)
+            # format check
+            self.format_switch(self.w.format, None)
+
+        self.w.present()
 
     def do_open(self, files, n_files, _hint):
         self.activate()
@@ -185,6 +186,8 @@ class ImageFlowApplication(Adw.Application):
     # -------------------------------------------------------------------------
 
     def accept_file(self, path: str):
+        if self.generating:
+            return
         self.result, self.name = '', ''
         self.source = path
         self.sources_size = None
@@ -215,12 +218,11 @@ class ImageFlowApplication(Adw.Application):
         if not value:
             return False
         path = value.get_path()
-        if not os.path.exists(path):
+        if path is None or not os.path.exists(path):
             self.message_show(*self.w.ts_error_permissions)
             return False
-        else:
-            self.accept_file(path)
-            return True
+        self.accept_file(path)
+        return True
 
     def file_parsing(self):
         result = subprocess.run([
@@ -778,14 +780,9 @@ class ImageFlowApplication(Adw.Application):
 
         return (uno, dos, tres, cuatro)
 
-    def generate(self, uno, dos, tres, cuatro):
+    def generate(self, job):
         try:
-            duration = []
-            if self.enable_trim:
-                seek, duration = self.segment_range_get()
-                src = [*seek, '-i', self.source]
-            else:
-                src = ['-i', self.source,]
+            src = [*job['seek'], '-i', job['source']]
 
             cmd = [
                 'ffmpeg',
@@ -795,11 +792,11 @@ class ImageFlowApplication(Adw.Application):
                 *src, '-an',
             ]
 
-            if self.file_format == '.gif':
+            if job['format'] == '.gif':
                 # palette
                 result = subprocess.run([
-                    'ffmpeg', '-v', 'error', *src, *duration,
-                    '-vf', dos, '-y', self.palette,
+                    'ffmpeg', '-v', 'error', *src, *job['duration'],
+                    '-vf', job['dos'], '-y', job['palette'],
                 ], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
                 if result.returncode != 0:
                     err = result.stderr.decode('utf-8').strip()
@@ -807,12 +804,14 @@ class ImageFlowApplication(Adw.Application):
                         self.generation_failed, 'Palette error', err)
                     return
                 cmd.extend((
-                    '-i', self.palette, *duration,
-                    '-filter_complex', f'{uno} [x]; [x][1:v] {tres}',
-                    *cuatro, self.result,
+                    '-i', job['palette'], *job['duration'],
+                    '-filter_complex',
+                    f"{job['uno']} [x]; [x][1:v] {job['tres']}",
+                    *job['cuatro'], job['result'],
                 ))
             else:
-                cmd.extend((*duration, '-vf', uno, *cuatro, self.result))
+                cmd.extend((*job['duration'], '-vf', job['uno'],
+                            *job['cuatro'], job['result']))
 
             # conversion
             result = subprocess.run(
@@ -827,9 +826,11 @@ class ImageFlowApplication(Adw.Application):
                 self.generation_failed, 'Generation error', str(err))
             return
 
-        GLib.idle_add(self.generation_complete)
+        GLib.idle_add(self.generation_complete, job)
 
     def generation_failed(self, message: str, detail: str):
+        self.generating = False
+        self.w.open_file.set_sensitive(True)
         self.result = ''
         self.stack_adjust_visibility('display')
         if self.source != '':
@@ -842,9 +843,13 @@ class ImageFlowApplication(Adw.Application):
         self.w.segment.set_visible(self.enable_trim)
         self.message_show(message, detail)
 
-    def generation_complete(self):
-        basename = os.path.splitext(os.path.basename(self.source))[0]
-        self.name = basename + self.file_format
+    def generation_complete(self, job):
+        self.generating = False
+        self.w.open_file.set_sensitive(True)
+
+        basename = os.path.splitext(os.path.basename(job['source']))[0]
+        self.name = basename + job['format']
+        self.result = job['result']
 
         file_size = round(os.path.getsize(self.result) / (1024 ** 2), 1)
         file_size = locale.format_string('%.1f', file_size)
@@ -866,8 +871,27 @@ class ImageFlowApplication(Adw.Application):
         self.w.segment.set_visible(False)
         self.stack_adjust_visibility('spinner')
         self.options_save()
-        args = self.preparation()
-        thread = threading.Thread(target=self.generate, args=args, daemon=True)
+        uno, dos, tres, cuatro = self.preparation()
+        # snapshot the state so that a concurrent file change cannot
+        # affect the running conversion
+        seek, duration = self.segment_range_get() if self.enable_trim \
+            else ([], [])
+        job = {
+            'source': self.source,
+            'result': self.result,
+            'format': self.file_format,
+            'palette': self.palette,
+            'uno': uno,
+            'dos': dos,
+            'tres': tres,
+            'cuatro': cuatro,
+            'seek': seek,
+            'duration': duration,
+        }
+        self.generating = True
+        self.w.open_file.set_sensitive(False)
+        thread = threading.Thread(target=self.generate, args=(job,),
+                                  daemon=True)
         thread.start()
 
     # -------------------------------------------------------------------------
