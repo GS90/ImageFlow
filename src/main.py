@@ -495,6 +495,16 @@ class ImageFlowApplication(Adw.Application):
             self.w.segment_box_start.remove_css_class('success')
             self.w.segment_box_end.add_css_class('success')
 
+    def segment_range_check(self, entry, microseconds: int,
+                            lower: int = 0, upper: int = 0) -> bool:
+        # reject values outside opposite bound or duration (0 = unknown)
+        if upper == 0:
+            upper = self.stream.get_duration() if self.stream else 0
+        if microseconds < lower or (upper > 0 and microseconds > upper):
+            entry.add_css_class('error')
+            return False
+        return True
+
     def segment_entry_start(self, entry):
         if self.stream is None:
             return
@@ -505,6 +515,10 @@ class ImageFlowApplication(Adw.Application):
                 microseconds = self.text_to_microseconds(text)
             except ValueError as err:
                 self.message_show(self.w.ts_error_timestamp, str(err))
+                return
+            if not self.segment_range_check(entry,
+                                            microseconds,
+                                            upper=self.segment_value_end):
                 return
             self.stream.seek(microseconds)
             self.segment_value_start = microseconds
@@ -525,6 +539,9 @@ class ImageFlowApplication(Adw.Application):
                 microseconds = self.text_to_microseconds(text)
             except ValueError as err:
                 self.message_show(self.w.ts_error_timestamp, str(err))
+                return
+            if not self.segment_range_check(
+                    entry, microseconds, lower=self.segment_value_start):
                 return
             self.stream.seek(microseconds)
             self.segment_value_end = microseconds
