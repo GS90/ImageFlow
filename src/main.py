@@ -608,23 +608,21 @@ class ImageFlowApplication(Adw.Application):
                     self.segment_format_options[0])
                 self.w.segment_entry_end.set_text(value)
             case 1:  # start
-                if self.segment_value_end and \
-                        microseconds >= self.segment_value_end:
-                    return
                 self.w.segment_entry_start.remove_css_class('error')
                 self.segment_value_start = microseconds
                 self.w.segment_entry_start.set_text(value)
             case 2:  # end
-                if microseconds <= self.segment_value_start:
-                    return
                 self.w.segment_entry_end.remove_css_class('error')
                 self.segment_value_end = microseconds
                 self.w.segment_entry_end.set_text(value)
 
     def segment_range_get(self):
-        duration = self.segment_value_end - self.segment_value_start
+        start, end = self.segment_value_start, self.segment_value_end
+        if start > end:
+            start, end = end, start
+        duration = end - start
         return (
-            ['-ss', self.microseconds_to_hms(self.segment_value_start)],
+            ['-ss', self.microseconds_to_hms(start)],
             ['-t', self.microseconds_to_hms(duration)],
         )
 
@@ -920,7 +918,7 @@ class ImageFlowApplication(Adw.Application):
         # snapshot the state so that a concurrent file change cannot
         # affect the running conversion
         if self.enable_trim and \
-                self.segment_value_end > self.segment_value_start:
+                self.segment_value_start != self.segment_value_end:
             seek, duration = self.segment_range_get()
         else:
             seek, duration = [], []
