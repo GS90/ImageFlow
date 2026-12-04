@@ -70,7 +70,7 @@ dither = (
 )
 
 # output file
-format = (
+formats = (
     '.gif',
     '.webp',
     '.avif',

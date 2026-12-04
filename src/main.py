@@ -19,6 +19,7 @@
 
 
 from datetime import timedelta
+import json
 import locale
 import os
 import re
@@ -199,6 +200,14 @@ class ImageFlowApplication(Adw.Application):
         self.file_parsing()
         # stream & trim
         self.trim_access(self.connect_stream())
+        # the previous trim range is retained only if the new
+        # file has a usable duration
+        if self.enable_trim and self.segment_value_end == 0:
+            duration = self.stream.get_duration() if self.stream else 0
+            if duration != 0:
+                self.segment_range_set(duration, init=True)
+            else:
+                self.trim_access(False)
 
     def connect_stream(self) -> bool:
         self.disconnect_stream()
@@ -225,26 +234,39 @@ class ImageFlowApplication(Adw.Application):
         return True
 
     def file_parsing(self):
+        # failed analysis leaves no segment values from the previous file
+        self.segment_value_start = 0
+        self.segment_value_end = 0
         result = subprocess.run([
             'ffprobe', '-v', 'error',
-            '-select_streams', 'v',
+            '-select_streams', 'V',
             '-show_entries', 'stream=width,height',
             '-show_entries', 'format=duration',
-            '-of', 'csv=p=0', self.source
+            '-of', 'json', self.source
         ], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if result.returncode != 0:
             err = result.stderr.decode('utf-8').strip()
             self.message_show(self.w.ts_error_analysis, err)
             return
-        lines = result.stdout.decode('utf-8').strip().split('\n')
-        if len(lines) < 2:
-            if any(',' in line for line in lines):
-                detail = self.w.ts_error_analysis_duration
-            else:
-                detail = self.w.ts_error_analysis_video
-            self.message_show(self.w.ts_error_analysis, detail)
+        try:
+            info = json.loads(result.stdout.decode('utf-8'))
+        except ValueError as err:
+            self.message_show(self.w.ts_error_analysis, str(err))
             return
-        size, duration = lines[0], lines[1]
+        # 'V' selects real video streams only (excludes attached covers),
+        # so index 0 is the target video
+        streams = [s for s in info.get('streams', [])
+                   if s.get('width') is not None
+                   and s.get('height') is not None]  # noqa: W503
+        duration = info.get('format', {}).get('duration')
+        if not streams:
+            self.message_show(self.w.ts_error_analysis,
+                              self.w.ts_error_analysis_video)
+            return
+        if duration is None:
+            self.message_show(self.w.ts_error_analysis,
+                              self.w.ts_error_analysis_duration)
+            return
         # duration
         try:
             duration = int(float(duration) * 1000000)
@@ -252,24 +274,22 @@ class ImageFlowApplication(Adw.Application):
         except ValueError as err:
             self.message_show(self.w.ts_error_analysis, str(err))
         # size
-        split = size.split(',')
-        if len(split) == 2:
-            try:
-                width, height = int(split[0]), int(split[1])
-                self.sources_size = (width, height)
-                if self.settings.get_boolean('detect-size'):
-                    self.freeze = True
-                    self.w.image_width.set_value(width)
-                    self.w.image_height.set_value(height)
-                    self.freeze = False
-                    self.w.image_size.set_selected(0)
-                elif self.w.image_size.get_selected() == 0:
-                    self.freeze = True
-                    self.w.image_width.set_value(width)
-                    self.w.image_height.set_value(height)
-                    self.freeze = False
-            except ValueError as err:
-                self.message_show(self.w.ts_error_analysis, str(err))
+        try:
+            width, height = int(streams[0]['width']), int(streams[0]['height'])
+            self.sources_size = (width, height)
+            if self.settings.get_boolean('detect-size'):
+                self.freeze = True
+                self.w.image_width.set_value(width)
+                self.w.image_height.set_value(height)
+                self.freeze = False
+                self.w.image_size.set_selected(0)
+            elif self.w.image_size.get_selected() == 0:
+                self.freeze = True
+                self.w.image_width.set_value(width)
+                self.w.image_height.set_value(height)
+                self.freeze = False
+        except (KeyError, ValueError) as err:
+            self.message_show(self.w.ts_error_analysis, str(err))
 
     # -------------------------------------------------------------------------
 
@@ -288,7 +308,8 @@ class ImageFlowApplication(Adw.Application):
             self.accept_file(file.get_path())
 
         dialog = Gtk.FileDialog.new()
-        dialog.set_title('Select a video file')
+        dialog.set_title(self.w.ts_select_file)
+
         # file type filters
         filters = Gio.ListStore.new(Gtk.FileFilter)
         # all files
@@ -332,10 +353,14 @@ class ImageFlowApplication(Adw.Application):
         def save_file_finish(dialog, result):
             try:
                 file = dialog.save_finish(result)
-            except Exception as err:
-                err = str(err)
-                if 'dismissed by user' not in err.lower():
-                    self.message_show(self.w.ts_error_saving, err)
+            except GLib.Error as err:
+                if err.matches(Gtk.DialogError.quark(),
+                               Gtk.DialogError.DISMISSED):
+                    return
+                self.message_show(self.w.ts_error_saving, str(err))
+                return
+            except OSError as err:
+                self.message_show(self.w.ts_error_saving, str(err))
                 return
             if not file:
                 return
@@ -355,7 +380,7 @@ class ImageFlowApplication(Adw.Application):
             self.w.overlay.add_toast(toast)
 
         dialog = Gtk.FileDialog.new()
-        dialog.set_title('Save result')
+        dialog.set_title(self.w.ts_save_result)
         dialog.set_initial_name(self.name)
         # file type filters
         filters = Gio.ListStore.new(Gtk.FileFilter)
@@ -391,7 +416,7 @@ class ImageFlowApplication(Adw.Application):
                 self.w.external.set_visible(True)
 
     def format_switch(self, widget, _):
-        self.file_format = data.format[widget.get_selected()]
+        self.file_format = data.formats[widget.get_selected()]
         v = True if self.file_format == '.gif' else False
         self.w.max_colors.set_sensitive(v)
         self.w.dither.set_sensitive(v)
@@ -495,16 +520,6 @@ class ImageFlowApplication(Adw.Application):
             self.w.segment_box_start.remove_css_class('success')
             self.w.segment_box_end.add_css_class('success')
 
-    def segment_range_check(self, entry, microseconds: int,
-                            lower: int = 0, upper: int = 0) -> bool:
-        # reject values outside opposite bound or duration (0 = unknown)
-        if upper == 0:
-            upper = self.stream.get_duration() if self.stream else 0
-        if microseconds < lower or (upper > 0 and microseconds > upper):
-            entry.add_css_class('error')
-            return False
-        return True
-
     def segment_entry_start(self, entry):
         if self.stream is None:
             return
@@ -516,9 +531,11 @@ class ImageFlowApplication(Adw.Application):
             except ValueError as err:
                 self.message_show(self.w.ts_error_timestamp, str(err))
                 return
-            if not self.segment_range_check(entry,
-                                            microseconds,
-                                            upper=self.segment_value_end):
+            # the start must stay before the end: an empty segment is
+            # invalid (0 = the end is unknown, value is not checked)
+            upper = self.segment_value_end or self.stream.get_duration()
+            if upper > 0 and microseconds >= upper:
+                entry.add_css_class('error')
                 return
             self.stream.seek(microseconds)
             self.segment_value_start = microseconds
@@ -540,8 +557,11 @@ class ImageFlowApplication(Adw.Application):
             except ValueError as err:
                 self.message_show(self.w.ts_error_timestamp, str(err))
                 return
-            if not self.segment_range_check(
-                    entry, microseconds, lower=self.segment_value_start):
+            # the end must stay after the start and within the video
+            duration = self.stream.get_duration()
+            if microseconds <= self.segment_value_start or \
+                    (duration > 0 and microseconds > duration):
+                entry.add_css_class('error')
                 return
             self.stream.seek(microseconds)
             self.segment_value_end = microseconds
@@ -588,13 +608,14 @@ class ImageFlowApplication(Adw.Application):
                     self.segment_format_options[0])
                 self.w.segment_entry_end.set_text(value)
             case 1:  # start
-                if microseconds > self.segment_value_end:
+                if self.segment_value_end and \
+                        microseconds >= self.segment_value_end:
                     return
                 self.w.segment_entry_start.remove_css_class('error')
                 self.segment_value_start = microseconds
                 self.w.segment_entry_start.set_text(value)
             case 2:  # end
-                if microseconds < self.segment_value_start:
+                if microseconds <= self.segment_value_start:
                     return
                 self.w.segment_entry_end.remove_css_class('error')
                 self.segment_value_end = microseconds
@@ -665,15 +686,21 @@ class ImageFlowApplication(Adw.Application):
                 self.w.video.set_filename(self.source)
                 self.current = self.source
                 self.w.preview.remove_css_class('success')
-                # trim, segment & stream
-                self.w.trim.set_sensitive(True)
-                self.w.segment.set_visible(self.enable_trim)
-                self.connect_stream()
+                # trim, segment & stream: only available when the
+                # source stream can be opened
+                access = self.connect_stream()
+                self.w.trim.set_sensitive(access)
+                self.w.segment.set_visible(self.enable_trim and access)
 
     def toast_button_show(self, _, fp: str):
         fd = os.path.dirname(fp)
         if os.path.isdir(fd):
-            subprocess.run(['xdg-open', fd])
+            launcher = Gtk.FileLauncher(file=Gio.File.new_for_path(fd))
+            launcher.launch(
+                parent=self.w,
+                cancellable=None,
+                callback=self.browser_preview_finish,
+            )
 
     def browser_preview(self, _):
         file = Gio.File.new_for_path(self.result)
@@ -732,9 +759,7 @@ class ImageFlowApplication(Adw.Application):
             'dither': self.w.dither.get_selected(),
             'format': self.w.format.get_selected(),
         }
-        size = self.w.image_size.get_selected()
-        if size != 0:  # 0 == original
-            self.options['image-size'] = size
+        self.options['image-size'] = self.w.image_size.get_selected()
 
     # -------------------------------------------------------------------------
 
@@ -854,10 +879,13 @@ class ImageFlowApplication(Adw.Application):
             # return to source stream; otherwise trim to avoid stale result
             self.w.video.set_filename(self.source)
             self.current = self.source
-            self.connect_stream()
+            access = self.connect_stream()
+        else:
+            access = False
         self.switch_control(generate=True, preview=False, save=False)
-        self.w.trim.set_sensitive(True)
-        self.w.segment.set_visible(self.enable_trim)
+        self.trim_access(access)
+        if access:
+            self.w.segment.set_visible(self.enable_trim)
         self.message_show(message, detail)
 
     def generation_complete(self, job):
@@ -891,8 +919,11 @@ class ImageFlowApplication(Adw.Application):
         uno, dos, tres, cuatro = self.preparation()
         # snapshot the state so that a concurrent file change cannot
         # affect the running conversion
-        seek, duration = self.segment_range_get() if self.enable_trim \
-            else ([], [])
+        if self.enable_trim and \
+                self.segment_value_end > self.segment_value_start:
+            seek, duration = self.segment_range_get()
+        else:
+            seek, duration = [], []
         job = {
             'source': self.source,
             'result': self.result,
@@ -1028,13 +1059,15 @@ class ImageFlowApplication(Adw.Application):
         dialog.show(self.w)
 
     def do_shutdown(self):
-        # deleting temporary files
-        if self.palette != '' and os.path.exists(self.palette):
-            os.remove(self.palette)
-        for i in data.format:
-            file = os.path.join(self.dir, TMP_NAME + i)
-            if os.path.exists(file):
-                os.remove(file)
+        # deleting temporary files (skipped when activation never ran:
+        # the attributes do not exist and nothing was created yet)
+        if getattr(self, 'dir', None):
+            if os.path.exists(self.palette):
+                os.remove(self.palette)
+            for i in data.formats:
+                file = os.path.join(self.dir, TMP_NAME + i)
+                if os.path.exists(file):
+                    os.remove(file)
         # shutdown
         Gio.Application.do_shutdown(self)
 

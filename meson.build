@@ -1,5 +1,5 @@
 project('imageflow',
-          version: '1.2.5',
+          version: '1.2.6',
     meson_version: '>= 1.0.0',
   default_options: [ 'warning_level=2', 'werror=false', ],
 )
@@ -11,11 +11,7 @@ subdir('data')
 subdir('src')
 subdir('po')
 
-xgettext = find_program('xgettext', required: false)
-msgmerge = find_program('msgmerge', required: false)
-if xgettext.found() and msgmerge.found()
-  run_command('./update_l10n.sh', check: true)
-endif
+# run_command('./update_l10n.sh', check: true)
 
 gnome.post_install(
      glib_compile_schemas: true,

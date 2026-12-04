@@ -98,6 +98,8 @@ class WindowIF(Adw.ApplicationWindow):
     ts_error_analysis_duration = _('Unable to determine video duration')
     ts_error_saving = _('Saving error')
     ts_error_timestamp = _('Timestamp')
+    ts_select_file = _('Select a video file')
+    ts_save_result = _('Save result')
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
