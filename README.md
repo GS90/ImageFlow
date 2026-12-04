@@ -37,6 +37,30 @@ This application converts videos into animated **GIF**, **WebP**, and **AVIF** i
 
 The built packages are available on the [releases](https://github.com/GS90/ImageFlow/releases) page.
 
+### AppImage
+
+The AppImage is a lightweight build based on your system's GTK4 and
+`libadwaita` (>= 1.7) libraries, running on the system `python3-gi`
+runtime.
+
+**FFmpeg is required** — the conversion is done by the `ffmpeg` and
+`ffprobe` tools, so without them the application will not work.
+
+**GStreamer plugins are required** — video preview is done by GStreamer,
+so without it the preview will not work.
+
+```bash
+sudo apt install ffmpeg gstreamer1.0-plugins-bad gstreamer1.0-libav
+```
+
+On systems without a full GNOME desktop, you may need to install the
+GObject introspection packages manually — for example, on Ubuntu/Debian:
+
+```bash
+sudo apt install gir1.2-gtk-4.0 gir1.2-adw-1
+```
+
+On GNOME-based systems these packages are usually preinstalled.
 
 ### Flatpak
 
