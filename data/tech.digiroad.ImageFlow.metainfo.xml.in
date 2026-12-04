@@ -22,6 +22,12 @@
     </ul>
   </description>
 
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+  </supports>
+
   <url type="homepage">https://github.com/GS90/ImageFlow</url>
   <url type="vcs-browser">https://github.com/GS90/ImageFlow</url>
   <url type="bugtracker">https://github.com/GS90/ImageFlow/issues</url>
