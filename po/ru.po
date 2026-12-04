@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: 1.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-24 15:07+0300\n"
-"PO-Revision-Date: 2026-10-24 18:50+0300\n"
+"PO-Revision-Date: 2026-12-04 21:06+0300\n"
 "Last-Translator: Golodnikov Sergey <nn19051990@gmail.com>\n"
 "Language-Team: Russian\n"
 "Language: ru\n"
@@ -21,22 +21,18 @@ msgstr ""
 "X-DL-Branch: \n"
 "X-DL-Domain: \n"
 
-#: data/tech.digiroad.ImageFlow.desktop.in:2
+#: data/tech.digiroad.ImageFlow.desktop.in:3
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:5 src/gtk/window.ui:370
 msgid "ImageFlow"
 msgstr "ImageFlow"
 
-#: data/tech.digiroad.ImageFlow.desktop.in:8
+#: data/tech.digiroad.ImageFlow.desktop.in:9
 msgid "video;converter;image;gif;webp;avif;"
 msgstr "video;converter;image;gif;webp;avif;"
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:8
 msgid "Video to animated images"
-msgstr "Преобразование видео в анимацию"
-
-#: data/tech.digiroad.ImageFlow.metainfo.xml.in:10
-msgid "Golodnikov Sergey"
-msgstr "Голодников Сергей"
+msgstr "Конвертация видео в анимированные изображения"
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:14
 msgid ""
@@ -45,9 +41,9 @@ msgid ""
 "size, frame rate, filters (such as interpolation and dithering), palette-"
 "generation method, and maximum number of colors."
 msgstr ""
-"Это приложение преобразует видео в анимированные изображения форматов GIF, "
+"Это приложение конвертирует видео в анимированные изображения форматов GIF, "
 "WebP и AVIF с помощью библиотеки FFmpeg. Вы можете настроить основные "
-"параметры, включая размер выходного файла, частоту кадров, фильтры "
+"параметры, включая размер выходного изображения, частоту кадров, фильтры "
 "(например, интерполяцию и дизеринг), метод создания палитры и максимальное "
 "количество цветов."
 
@@ -57,7 +53,7 @@ msgstr "Особенности:"
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:17
 msgid "All conversion parameters can be configured."
-msgstr "Все параметры конвертации могут быть настроены."
+msgstr "Можно настроить все параметры конвертации."
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:18
 msgid "Time range selection option."
@@ -87,12 +83,111 @@ msgstr "ImageFlow, светлая тема"
 msgid "ImageFlow, preferences"
 msgstr "ImageFlow, настройки"
 
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:61
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:79
+msgid "Bug fixes and other improvements."
+msgstr "Исправления ошибок и другие улучшения."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:69
+msgid "Added \"Open With\" support."
+msgstr "Добавлена поддержка «Открыть с помощью»."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:77
+msgid "Improved preferences UI."
+msgstr "Улучшен интерфейс настроек."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:78
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:113
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:122
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:148
+msgid "Updated Italian translation."
+msgstr "Обновлён итальянский перевод."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:87
+msgid "Added AVIF support, bug fixes, and other improvements."
+msgstr "Добавлена поддержка AVIF, исправления ошибок и другие улучшения."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:95
+msgid "Improved command‑line options for FFmpeg."
+msgstr "Улучшены параметры командной строки для FFmpeg."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:96
+msgid "Updated runtime environment."
+msgstr "Обновлена среда выполнения."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:97
+msgid "Various bug fixes."
+msgstr "Исправлены различные ошибки."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:104
+msgid "Added system color theme detection."
+msgstr "Добавлено определение системной цветовой темы."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:111
+msgid "Added time range selection for conversion."
+msgstr "Добавлен выбор диапазона времени для конвертации."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:112
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:166
+msgid "Minor improvements."
+msgstr "Незначительные улучшения."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:121
+msgid "Minor fixes."
+msgstr "Исправлены незначительные ошибки."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:129
+msgid "Improved interface usability."
+msgstr "Улучшено удобство интерфейса."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:136
+msgid "Improved conversion performance."
+msgstr "Улучшена производительность конвертации."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:137
+msgid "Improved WebP encoding."
+msgstr "Улучшено кодирование WebP."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:138
+msgid "Added drag and drop functionality."
+msgstr "Добавлена поддержка перетаскивания файлов (drag and drop)."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:139
+msgid "Improved default settings."
+msgstr "Улучшены настройки по умолчанию."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:147
+msgid "Improved handling of temporary files."
+msgstr "Улучшена работа с временными файлами."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:156
+msgid "User interface improvements."
+msgstr "Улучшения пользовательского интерфейса."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:157
+msgid ""
+"Added the ability to select the maximum number of colors in the palette."
+msgstr ""
+"Добавлена возможность выбора максимального количества цветов в палитре."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:158
+msgid "Added the ability to configure WebP encoding parameters."
+msgstr "Добавлена возможность настройки параметров кодирования WebP."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:167
+msgid "Added Italian translation."
+msgstr "Добавлен итальянский перевод."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:174
+msgid "Initial release."
+msgstr "Первый выпуск."
+
 #: src/data.py:94
 msgid ""
 "Select «Start» or «End» and rewind the video to the desired frame, or enter "
 "the time in the corresponding field."
 msgstr ""
-"Выберите «Старт» или «Конец» и перемотайте видео до нужного кадра либо "
+"Выберите «Начало» или «Конец» и перемотайте видео до нужного кадра либо "
 "введите время в соответствующем поле."
 
 #: src/data.py:102
@@ -276,7 +371,7 @@ msgstr "_Сочетания клавиш"
 
 #: src/gtk/window.ui:384
 msgid "_About ImageFlow"
-msgstr "_О программе"
+msgstr "_О программе ImageFlow"
 
 #: src/gtk/window.ui:393
 msgid "General"
@@ -312,7 +407,7 @@ msgstr "Определить размер"
 
 #: src/gtk/window.ui:419
 msgid "Generation"
-msgstr "Обработка"
+msgstr "Генерация"
 
 #: src/gtk/window.ui:422
 msgid "Accurate rounding in interpolation"
@@ -336,7 +431,7 @@ msgstr "Уровень видимости перекрестной штрихо�
 
 #: src/gtk/window.ui:463
 msgid "Bayer scale"
-msgstr "Bayer, размер шаблона"
+msgstr "Размер шаблона Bayer"
 
 #: src/gtk/window.ui:479
 msgid "Lossless compression method"
@@ -387,7 +482,7 @@ msgid ""
 "Icon: Small-sized colorful images.\n"
 "Text: Text-like."
 msgstr ""
-"Некоторые автоматические настройки в зависимости от общего типа "
+"Задаёт часть параметров автоматически в зависимости от общего типа "
 "изображения.\n"
 "None: Не использовать предустановку.\n"
 "Default: Использовать значение по умолчанию кодировщика.\n"
@@ -440,7 +535,7 @@ msgstr ""
 
 #: src/gtk/window.ui:580
 msgid "Quality / speed tradeoff"
-msgstr "Баланс качества и скорости"
+msgstr "Соотношение качества и скорости"
 
 #: src/gtk/window.ui:581
 msgid "Speed"
@@ -451,13 +546,13 @@ msgid ""
 "Quality / speed tradeoff (cpu-used). Higher values give faster encoding at "
 "the cost of quality. The valid range is 0 to 8. Default is 6."
 msgstr ""
-"Параметр cpu-used задаёт баланс между качеством и скоростью кодирования. Чем "
-"выше значение, тем быстрее кодирование, но ниже качество изображения. "
-"Допустимый диапазон - от 0 до 8. По умолчанию - 6."
+"Параметр cpu-used задаёт соотношение между качеством и скоростью "
+"кодирования. Чем выше значение, тем быстрее кодирование, но ниже качество "
+"изображения. Допустимый диапазон - от 0 до 8. По умолчанию - 6."
 
 #: src/window.py:85
 msgid "Done, image size in MB ="
-msgstr "Завершено, размер изображения (Мб) ="
+msgstr "Завершено, размер изображения (МБ) ="
 
 #: src/window.py:86
 msgid "Saved:"
@@ -478,7 +573,7 @@ msgstr "Отмена"
 #: src/window.py:90
 msgid "Application for converting video files to high-quality animated images."
 msgstr ""
-"Приложение для преобразования видеофайлов в высококачественные анимированные "
+"Приложение для конвертации видеофайлов в высококачественные анимированные "
 "изображения."
 
 #: src/window.py:93
@@ -487,7 +582,7 @@ msgstr "Файл недоступен"
 
 #: src/window.py:94
 msgid "If you’re using Flatpak, verify file access permissions"
-msgstr "Если вы используете Flatpak, проверьте права доступа"
+msgstr "Если используется Flatpak, проверьте права доступа к файлу"
 
 #: src/window.py:96
 msgid "Analysis error"
@@ -509,35 +604,10 @@ msgstr "Ошибка сохранения"
 msgid "Timestamp"
 msgstr "Интервал обрезки"
 
-#~ msgid "Configuration preset"
-#~ msgstr "Предустановленная конфигурация"
+#: src/window.py:101
+msgid "Select a video file"
+msgstr "Выберите видеофайл"
 
-#~ msgid "Theme variant"
-#~ msgstr "Выбор темы приложения"
-
-#~ msgid "Interpolation, use accurate rounding"
-#~ msgstr "Интерполяция, использовать точное округление"
-
-#~ msgid "Quality level for lossy compression"
-#~ msgstr "Уровень качества"
-
-#~ msgid "Preview in browser"
-#~ msgstr "Открыть в браузере"
-
-#~ msgid "Resolution"
-#~ msgstr "Разрешение"
-
-#~ msgid "Image width"
-#~ msgstr "Ширина изображения"
-
-#~ msgid "Image height"
-#~ msgstr "Высота изображения"
-
-#~ msgid "Interpolation method"
-#~ msgstr "Метод интерполяции"
-
-#~ msgid "Output file format"
-#~ msgstr "Формат выходного файла"
-
-#~ msgid "Use accurate rounding"
-#~ msgstr "Использовать точное округление"
+#: src/window.py:102
+msgid "Save result"
+msgstr "Сохранить результат"

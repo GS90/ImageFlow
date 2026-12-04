@@ -55,6 +55,14 @@
 
   <releases>
 
+    <release version="1.2.6" date="2026-12-04">
+      <description>
+        <ul>
+          <li>Bug fixes and other improvements.</li>
+        </ul>
+      </description>
+    </release>
+
     <release version="1.2.5" date="2026-10-25">
       <description>
         <ul>
@@ -67,8 +75,8 @@
       <description>
         <ul>
           <li>Improved preferences UI.</li>
-          <li>Update Italian translation.</li>
-          <li>Bug fixes, and other improvements.</li>
+          <li>Updated Italian translation.</li>
+          <li>Bug fixes and other improvements.</li>
         </ul>
       </description>
     </release>
@@ -93,16 +101,16 @@
 
     <release version="1.1.1" date="2026-03-02">
       <description>
-        <p>Detect system color theme.</p>
+        <p>Added system color theme detection.</p>
       </description>
     </release>
 
     <release version="1.1.0" date="2026-01-25">
       <description>
         <ul>
-          <li>Added: time range selection for conversion.</li>
+          <li>Added time range selection for conversion.</li>
           <li>Minor improvements.</li>
-          <li>Update Italian translation.</li>
+          <li>Updated Italian translation.</li>
         </ul>
       </description>
     </release>
@@ -111,24 +119,24 @@
       <description>
         <ul>
           <li>Minor fixes.</li>
-          <li>Update Italian translation.</li>
+          <li>Updated Italian translation.</li>
         </ul>
       </description>
     </release>
 
     <release version="0.9.8" date="2026-01-15">
       <description>
-        <p>Improving interface usability.</p>
+        <p>Improved interface usability.</p>
       </description>
     </release>
 
     <release version="0.9.7" date="2026-01-15">
       <description>
         <ul>
-          <li>Increased generation performance.</li>
-          <li>Fixed and improved WebP creation.</li>
+          <li>Improved conversion performance.</li>
+          <li>Improved WebP encoding.</li>
           <li>Added drag and drop functionality.</li>
-          <li>Improving default settings.</li>
+          <li>Improved default settings.</li>
         </ul>
       </description>
     </release>
@@ -137,7 +145,7 @@
       <description>
         <ul>
           <li>Improved handling of temporary files.</li>
-          <li>Update Italian translation.</li>
+          <li>Updated Italian translation.</li>
         </ul>
       </description>
     </release>
@@ -156,7 +164,7 @@
       <description>
         <ul>
           <li>Minor improvements.</li>
-          <li>Add Italian translation.</li>
+          <li>Added Italian translation.</li>
         </ul>
       </description>
     </release>

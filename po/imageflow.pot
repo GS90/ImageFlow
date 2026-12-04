@@ -16,21 +16,17 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/tech.digiroad.ImageFlow.desktop.in:2
+#: data/tech.digiroad.ImageFlow.desktop.in:3
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:5 src/gtk/window.ui:370
 msgid "ImageFlow"
 msgstr ""
 
-#: data/tech.digiroad.ImageFlow.desktop.in:8
+#: data/tech.digiroad.ImageFlow.desktop.in:9
 msgid "video;converter;image;gif;webp;avif;"
 msgstr ""
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:8
 msgid "Video to animated images"
-msgstr ""
-
-#: data/tech.digiroad.ImageFlow.metainfo.xml.in:10
-msgid "Golodnikov Sergey"
 msgstr ""
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:14
@@ -75,6 +71,104 @@ msgstr ""
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:52
 msgid "ImageFlow, preferences"
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:61
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:79
+msgid "Bug fixes and other improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:69
+msgid "Added \"Open With\" support."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:77
+msgid "Improved preferences UI."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:78
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:113
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:122
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:148
+msgid "Updated Italian translation."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:87
+msgid "Added AVIF support, bug fixes, and other improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:95
+msgid "Improved command‑line options for FFmpeg."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:96
+msgid "Updated runtime environment."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:97
+msgid "Various bug fixes."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:104
+msgid "Added system color theme detection."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:111
+msgid "Added time range selection for conversion."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:112
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:166
+msgid "Minor improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:121
+msgid "Minor fixes."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:129
+msgid "Improved interface usability."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:136
+msgid "Improved conversion performance."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:137
+msgid "Improved WebP encoding."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:138
+msgid "Added drag and drop functionality."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:139
+msgid "Improved default settings."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:147
+msgid "Improved handling of temporary files."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:156
+msgid "User interface improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:157
+msgid ""
+"Added the ability to select the maximum number of colors in the palette."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:158
+msgid "Added the ability to configure WebP encoding parameters."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:167
+msgid "Added Italian translation."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:174
+msgid "Initial release."
 msgstr ""
 
 #: src/data.py:94
@@ -454,4 +548,12 @@ msgstr ""
 
 #: src/window.py:100
 msgid "Timestamp"
+msgstr ""
+
+#: src/window.py:101
+msgid "Select a video file"
+msgstr ""
+
+#: src/window.py:102
+msgid "Save result"
 msgstr ""

@@ -17,23 +17,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: data/tech.digiroad.ImageFlow.desktop.in:2
+#: data/tech.digiroad.ImageFlow.desktop.in:3
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:5 src/gtk/window.ui:370
 msgid "ImageFlow"
 msgstr "ImageFlow"
 
-#: data/tech.digiroad.ImageFlow.desktop.in:8
+#: data/tech.digiroad.ImageFlow.desktop.in:9
 msgid "video;converter;image;gif;webp;avif;"
 msgstr ""
-"video;converter;image;gif;webp;avif;vídeo;conversor;convertidor;imagen;animación;"
+"video;converter;image;gif;webp;avif;vídeo;conversor;convertidor;imagen;"
+"animación;"
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:8
 msgid "Video to animated images"
 msgstr "Convierte vídeos en imágenes animadas"
-
-#: data/tech.digiroad.ImageFlow.metainfo.xml.in:10
-msgid "Golodnikov Sergey"
-msgstr "Golodnikov Sergey"
 
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:14
 msgid ""
@@ -83,6 +80,108 @@ msgstr "ImageFlow en modo claro"
 #: data/tech.digiroad.ImageFlow.metainfo.xml.in:52
 msgid "ImageFlow, preferences"
 msgstr "ImageFlow, preferencias"
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:61
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:79
+msgid "Bug fixes and other improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:69
+msgid "Added \"Open With\" support."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:77
+#, fuzzy
+msgid "Improved preferences UI."
+msgstr "ImageFlow, preferencias"
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:78
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:113
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:122
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:148
+msgid "Updated Italian translation."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:87
+msgid "Added AVIF support, bug fixes, and other improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:95
+msgid "Improved command‑line options for FFmpeg."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:96
+msgid "Updated runtime environment."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:97
+msgid "Various bug fixes."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:104
+msgid "Added system color theme detection."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:111
+#, fuzzy
+msgid "Added time range selection for conversion."
+msgstr "Opción para seleccionar un intervalo de tiempo."
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:112
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:166
+msgid "Minor improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:121
+msgid "Minor fixes."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:129
+msgid "Improved interface usability."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:136
+#, fuzzy
+msgid "Improved conversion performance."
+msgstr "ImageFlow, preferencias"
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:137
+msgid "Improved WebP encoding."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:138
+msgid "Added drag and drop functionality."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:139
+#, fuzzy
+msgid "Improved default settings."
+msgstr "ImageFlow, preferencias"
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:147
+msgid "Improved handling of temporary files."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:156
+msgid "User interface improvements."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:157
+msgid ""
+"Added the ability to select the maximum number of colors in the palette."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:158
+msgid "Added the ability to configure WebP encoding parameters."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:167
+msgid "Added Italian translation."
+msgstr ""
+
+#: data/tech.digiroad.ImageFlow.metainfo.xml.in:174
+msgid "Initial release."
+msgstr ""
 
 #: src/data.py:94
 msgid ""
@@ -504,3 +603,12 @@ msgstr "Error al guardar"
 #: src/window.py:100
 msgid "Timestamp"
 msgstr "Marca de tiempo"
+
+#: src/window.py:101
+#, fuzzy
+msgid "Select a video file"
+msgstr "Abrir archivo de vídeo"
+
+#: src/window.py:102
+msgid "Save result"
+msgstr ""
